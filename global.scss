@@ -1,0 +1,9 @@
+/* Ripple laranja apenas no toque do menu */
+ion-menu ion-item::part(native) {
+  --ripple-color: var(--ion-color-primary);
+}
+
+/* Realce do item ativo (sem pintar tudo) */
+ion-menu ion-item.selected::part(native) {
+  background: rgba(178, 64, 27, 0.08);
+}

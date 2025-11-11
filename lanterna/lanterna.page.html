@@ -1,0 +1,26 @@
+<ion-header translucent="true">
+  <ion-toolbar color="primary">
+    <ion-buttons slot="start">
+      <ion-menu-button></ion-menu-button>
+    </ion-buttons>
+    <ion-title class="ion-text-center">Lanterna</ion-title>
+  </ion-toolbar>
+</ion-header>
+
+<ion-content [fullscreen]="true" class="ion-padding">
+  <div class="torch-wrapper" [class.disabled]="hasTorch() === false">
+    
+    <div class="lamp">
+      <ion-icon [name]="isOn() ? 'bulb' : 'bulb-outline'"></ion-icon>
+      <div class="glow" *ngIf="isOn()"></div>
+    </div>
+
+    <button class="power" [class.on]="isOn()" (click)="toggle()" [disabled]="hasTorch() === false">
+      <ion-icon name="power"></ion-icon>
+    </button>
+
+    <div class="hint" *ngIf="hasTorch() === false">
+      Lanterna não disponível neste dispositivo.
+    </div>
+  </div>
+</ion-content>

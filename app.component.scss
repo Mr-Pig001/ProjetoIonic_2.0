@@ -1,0 +1,13 @@
+ion-item[color="primary"]::part(native) {
+  --ripple-color: var(--ion-color-primary);
+  --background-hover: rgba(178, 64, 27, 0.08);
+  --background-activated: rgba(178, 64, 27, 0.15);
+}
+
+ion-list-header[color="primary"] {
+  background: var(--ion-color-primary);
+  color: var(--ion-color-primary-contrast);
+  font-weight: 600;
+  letter-spacing: 0.5px;
+  text-transform: uppercase;
+}

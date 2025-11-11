@@ -1,0 +1,22 @@
+ion-content {
+  --background: none;
+  background-image: url('/assets/img/img-fundo.jpg'); 
+  background-size: cover; 
+  background-position: center;
+  background-repeat: no-repeat;
+  background-attachment: fixed; 
+  color: #fff; 
+}
+
+ion-content::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.3); 
+  z-index: 0;
+}
+
+ion-content > * {
+  position: relative;
+  z-index: 1;
+}

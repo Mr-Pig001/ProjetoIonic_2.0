@@ -1,0 +1,34 @@
+<ion-header>
+  <ion-toolbar color="primary">
+    <ion-buttons slot="start">
+      <ion-menu-button></ion-menu-button>
+    </ion-buttons>
+    <ion-title class="ion-text-center">Câmera</ion-title>
+  </ion-toolbar>
+</ion-header>
+
+<ion-content class="ion-padding">
+  <div class="camera-container">
+
+    <ion-button expand="block" fill="solid" color="primary" (click)="takePhoto()">
+      <ion-icon name="camera-outline" slot="start"></ion-icon>
+      Tirar Foto
+    </ion-button>
+
+    <div *ngIf="capturedPhoto" class="photo-preview">
+      <ion-img [src]="capturedPhoto"></ion-img>
+
+      <div class="photo-actions">
+        <ion-button class="action" color="success">
+          <ion-icon name="save-outline"></ion-icon>
+          <span>Salvar</span>
+        </ion-button>
+
+        <ion-button class="action" color="danger" (click)="clearPhoto()">
+          <ion-icon name="trash-outline"></ion-icon>
+          <span>Apagar</span>
+        </ion-button>
+      </div>
+    </div>
+  </div>
+</ion-content>

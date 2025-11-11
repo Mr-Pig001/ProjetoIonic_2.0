@@ -1,0 +1,66 @@
+:host { --accent: var(--ion-color-primary); }
+
+.torch-wrapper {
+  height: 100%;
+  display: grid;
+  place-items: center;
+  gap: 24px;
+  text-align: center;
+
+  &.disabled { opacity: .6; }
+}
+
+.lamp {
+  position: relative;
+  width: 120px;
+  height: 120px;
+  display: grid;
+  place-items: center;
+
+  ion-icon {
+    font-size: 96px;
+    color: var(--ion-text-color);
+  }
+
+  .glow {
+    position: absolute;
+    inset: -8px;
+    border-radius: 50%;
+    background: radial-gradient(ellipse at center, rgba(255, 200, 130, .35), transparent 60%);
+    filter: blur(2px);
+    animation: pulse 1.8s ease-in-out infinite;
+    pointer-events: none;
+  }
+}
+
+@keyframes pulse {
+  0%, 100% { opacity: .65; transform: scale(1); }
+  50%      { opacity: .9; transform: scale(1.06); }
+}
+
+.power {
+  width: 120px;
+  height: 120px;
+  border-radius: 50%;
+  border: 0;
+  display: grid;
+  place-items: center;
+  cursor: pointer;
+  background: radial-gradient(circle, var(--accent) 0%, #992f12 100%);
+  box-shadow: 0 10px 26px rgba(178, 64, 27, .45);
+  color: #fff;
+  transition: transform .15s ease, filter .15s ease, box-shadow .2s ease;
+
+  ion-icon { font-size: 42px; }
+
+  &:active { transform: scale(.96); filter: brightness(.95); }
+
+  &.on {
+    background: radial-gradient(circle, #ff6b3c 0%, var(--accent) 100%);
+    box-shadow: 0 0 28px rgba(255, 140, 80, .42);
+  }
+
+  &:disabled { opacity: .5; cursor: not-allowed; }
+}
+
+.hint { color: var(--ion-text-color-step-600, #888); font-size: 14px; }
